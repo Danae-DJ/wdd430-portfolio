@@ -2,6 +2,7 @@ import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import EditProjectForm from '@/components/EditProjectForm';
 import { getProjectById } from '@/lib/projects-db';
+import { requireOwnerSession } from '@/lib/auth-helpers';
 
 export default function EditProjectPage({
   params,
@@ -20,6 +21,8 @@ async function EditProjectContent({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  await requireOwnerSession();
+  
   const { id } = await params;
   const projectId = Number(id);
 

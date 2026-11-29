@@ -4,6 +4,7 @@ import { sql } from '@vercel/postgres';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { redirect } from 'next/navigation';
+import { requireOwnerSession } from '@/lib/auth-helpers';
 
 type ProjectFormState = {
   errors?: {
@@ -39,6 +40,8 @@ export async function createProject(
   prevState: ProjectFormState,
   formData: FormData
     ): Promise<ProjectFormState> {
+      await requireOwnerSession();
+
       const validatedFields = ProjectSchema.safeParse({
           title: formData.get('title'),
           yearCompleted: formData.get('yearCompleted'),
@@ -92,6 +95,8 @@ export async function updateProject(
   prevState: ProjectFormState,
   formData: FormData
 ): Promise<ProjectFormState> {
+  await requireOwnerSession();
+
   const validatedFields = ProjectSchema.safeParse({
     title: formData.get('title'),
     yearCompleted: formData.get('yearCompleted'),
@@ -134,6 +139,8 @@ export async function updateProject(
 // Deletes an existing project.
 
 export async function deleteProject(id: number) {
+  await requireOwnerSession();
+  
   try {
     await sql`
       DELETE FROM projects
