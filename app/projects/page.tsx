@@ -6,6 +6,13 @@ import {
   fetchFilteredProjects,
   fetchProjectsPages,
 } from '@/lib/projects-db';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Projects',
+  description:
+    'Explore software development projects, including their technologies and details.',
+};
 
 type SearchParams = Promise<{
   query?: string;
